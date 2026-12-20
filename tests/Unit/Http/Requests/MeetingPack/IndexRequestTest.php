@@ -10,6 +10,10 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
+/**
+ * 面談パック一覧 IndexRequest のバリデーション検証。
+ * keyword / status / page の nullable フィルタを網羅し、authorize は admin のみ通過を検証する。
+ */
 class IndexRequestTest extends TestCase
 {
     use RefreshDatabase;
