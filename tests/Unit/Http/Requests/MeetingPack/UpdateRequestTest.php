@@ -10,6 +10,10 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
+/**
+ * 面談パック更新 UpdateRequest のバリデーション検証。
+ * Store と同じ入力ルールを持つが route('plan') 解決を含む authorize の admin 通過 / non-admin 不通過を検証する。
+ */
 class UpdateRequestTest extends TestCase
 {
     use RefreshDatabase;

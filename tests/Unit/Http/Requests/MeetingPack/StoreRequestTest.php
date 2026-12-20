@@ -9,6 +9,11 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
+/**
+ * 面談パック新規作成 StoreRequest のバリデーション検証。
+ * name / description / meeting_count / price / stripe_price_id / sort_order の組合せを valid + invalid で網羅し、
+ * authorize は admin のみ true を検証する。
+ */
 class StoreRequestTest extends TestCase
 {
     use RefreshDatabase;
