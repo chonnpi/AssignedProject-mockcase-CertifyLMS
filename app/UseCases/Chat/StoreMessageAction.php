@@ -9,7 +9,9 @@ use App\Models\ChatMember;
 use App\Models\ChatMessage;
 use App\Models\ChatRoom;
 use App\Models\User;
+use App\Notifications\ChatMessageReceivedNotification;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 
 /**
  * ChatRoom にメッセージを INSERT し、送信者の既読時刻を更新したうえで Broadcast を発火する Action。
@@ -38,8 +40,21 @@ final class StoreMessageAction
                 ->where('user_id', $sender->id)
                 ->update(['last_read_at' => now()]);
 
-            DB::afterCommit(function () use ($message): void {
+            DB::afterCommit(function () use ($sender, $room, $message): void {
                 broadcast(new ChatMessageSent($message->load('sender')))->toOthers();
+
+                $recipients = User::query()
+                    ->whereIn(
+                        'id',
+                        $room->members()
+                            ->where('user_id', '!=', $sender->id)
+                            ->pluck('user_id')
+                    )
+                    ->get();
+
+                if ($recipients->isNotEmpty()) {
+                    Notification::send($recipients, new ChatMessageReceivedNotification($message));
+                }
             });
 
             return $message;
